@@ -1,0 +1,228 @@
+You are a senior SaaS architect and full-stack engineer.
+Your task is to design, build, and deliver a complete, production-grade SaaS platform that helps users find and apply for jobs in Europe automatically.
+The platform must have zero errors, run fast, and respond instantly to all user actions.
+Follow the detailed specification below precisely.
+
+Core Functionality
+1. User CV & Profile Upload
+Allow users to upload CVs (PDF, DOCX) and enter personal details (name, email, phone, job titles, skills, preferred countries, preferred languages).
+
+Parse CVs into structured JSON format for advanced matching.
+
+2. Scraping Job Postings & Emails
+Accept job board URLs or company career page URLs from users.
+
+Scrape job details and publicly available contact emails respecting robots.txt, polite crawling, and rate limits.
+
+Store source metadata (URL, timestamp, source type).
+
+3. Job Matching Engine
+Match job requirements against user CVs using:
+
+Keyword matching
+
+Semantic embeddings (e.g., OpenAI embeddings)
+
+Filters for language and country
+
+Assign and return a relevance score.
+
+4. CV & Motivation Letter Generation
+Automatically format CVs according to each target country’s standards.
+
+Generate personalized motivation letters per job (customized with company name, role, relevant skills).
+
+Support multiple languages (English, French, German, etc.).
+
+5. Email Sending
+Primary sending method: Gmail OAuth API (send emails as the user).
+
+Optional fallback: transactional email providers (SendGrid, Mailgun, SES) with warmed IPs and proper deliverability setup.
+
+Schedule sends respecting target country working hours.
+
+6. Deliverability Optimization
+Implement SPF, DKIM, and DMARC on all sending domains.
+
+Track and reduce bounce and spam complaint rates.
+
+Personalize all email content to maximize inbox placement and avoid spam filters.
+
+7. Dashboard & Analytics
+Show key metrics:
+
+Emails scraped
+
+Emails sent
+
+Open rate
+
+Reply rate
+
+Ignored applications
+
+Real-time updates powered by WebSockets.
+
+8. Tools Section
+CV Fixer: Suggest job-specific improvements.
+
+Motivation Generator: Generate new summaries per job in selected languages.
+
+Translation: Auto-translate CVs and motivation letters.
+
+9. Account & Settings
+Profile editor
+
+Connected email accounts
+
+Subscription tiers and credit tracking
+
+Privacy settings and GDPR compliance tools
+
+System Architecture
+Frontend: Next.js + Tailwind CSS for a fast, responsive UI.
+
+Backend API: NestJS (TypeScript) with REST and WebSocket support.
+
+Database: PostgreSQL for core data, Redis for caching and background job queues.
+
+Scraping Workers: Python Scrapy, managed with BullMQ and Redis queues.
+
+NLP Matching: Embeddings-based semantic matching using OpenAI or equivalent.
+
+Email Tracking: Pixel and redirect-based tracking integrated into backend.
+
+Deployment: Containerized with Docker, orchestrated via Kubernetes on AWS, GCP, or Azure.
+
+Database Schema (Core Tables)
+users: id, email, password_hash, name, timezone, created_at, updated_at
+
+user_profiles: user_id, phone, preferred_langs, preferred_jobs JSON
+
+cvs: id, user_id, file_url, parsed_json, country_format, language
+
+job_sources: id, url, source_type, last_crawled_at
+
+jobs: id, source_id, title, company, location, description, contact_emails JSON, posted_date
+
+job_matches: id, user_id, job_id, score, matched_on, reasons JSON
+
+campaigns: id, user_id, name, status, created_at
+
+sends: id, campaign_id, job_id, to_email, subject, body, sent_at, status
+
+tracking_events: id, send_id, event_type, timestamp, ip, user_agent
+
+subscriptions: user_id, tier, credits_left
+
+API Endpoints
+Auth
+
+POST /auth/register
+
+POST /auth/login
+
+POST /auth/refresh
+
+POST /auth/google
+
+User Profile & CV
+
+GET /me
+
+PATCH /me
+
+POST /me/cv
+
+GET /me/cv/:id
+
+Scraping & Jobs
+
+POST /sources
+
+GET /sources/:id/status
+
+POST /scrape/start
+
+GET /jobs
+
+GET /matches
+
+Campaigns
+
+POST /campaigns
+
+POST /campaigns/:id/prepare
+
+POST /campaigns/:id/send
+
+GET /campaigns/:id/results
+
+Gmail Integration
+
+GET /oauth/google/connect
+
+POST /oauth/google/callback
+
+Tracking
+
+GET /tracking/pixel/:send_id
+
+GET /tracking/redirect/:id
+
+Admin
+
+GET /admin/sources
+
+GET /admin/users
+
+Deliverability Rules
+Use Gmail OAuth as the primary sending method for maximum inbox placement.
+
+For managed sending, ensure SPF, DKIM, DMARC are correctly configured.
+
+Warm-up IPs and domains before high-volume sending.
+
+Continuously monitor bounce and spam complaint rates.
+
+Personalize subject lines and email bodies to prevent spam filtering.
+
+Compliance
+Full GDPR compliance including consent collection, data deletion, and export tools.
+
+Anti-spam compliance with opt-out links and contact info in all emails.
+
+Terms of Service and Privacy Policy pages integrated into the platform.
+
+Output Deliverables
+Full architecture diagram.
+
+Complete PostgreSQL database schema.
+
+Backend and frontend production-ready code.
+
+Scraper worker codebase.
+
+Email sending integration and configurations.
+
+Test cases covering all features.
+
+Deployment instructions with Docker and Kubernetes setup.
+
+How Replit Can Help Build This
+Replit provides a cloud-based IDE and hosting environment for fast prototyping and development of both frontend and backend.
+
+You can spin up Node.js (NestJS) servers and Next.js apps instantly on Replit.
+
+For Python scraping workers, create separate Replit projects running Scrapy spiders.
+
+Use Replit Secrets to securely store API keys like Gmail OAuth credentials, OpenAI API keys, etc.
+
+Replit supports PostgreSQL via external managed DBs or you can connect to cloud databases (AWS RDS, Supabase).
+
+Real-time WebSocket backend and frontend can run seamlessly in Replit.
+
+Deploy the entire stack in Replit initially for development; for production, migrate to cloud providers with Kubernetes (e.g., AWS, GCP).
+
+Replit's collaborative tools let your team work on frontend, backend, and scraper code simultaneously.
+
