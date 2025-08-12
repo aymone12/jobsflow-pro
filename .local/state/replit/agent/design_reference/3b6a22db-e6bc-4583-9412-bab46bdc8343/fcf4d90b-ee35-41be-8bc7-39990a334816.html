@@ -1,0 +1,569 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JobFlow Pro - Automated Job Application Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1565C0',
+                        secondary: '#37474F',
+                        accent: '#00C853',
+                        neutral: {
+                            50: '#FAFAFA',
+                            100: '#F5F5F5',
+                            200: '#EEEEEE',
+                            300: '#E0E0E0',
+                            400: '#BDBDBD',
+                            500: '#9E9E9E',
+                            600: '#757575',
+                            700: '#616161',
+                            800: '#424242',
+                            900: '#212121',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        };
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-neutral-50 font-sans">
+    <!-- @COMPONENT: Header [navigation and user profile] -->
+    <header class="bg-white shadow-sm border-b border-neutral-200 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <h1 class="text-2xl font-bold text-primary">JobFlow Pro</h1>
+                    </div>
+                </div>
+                
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#dashboard" class="text-primary font-medium border-b-2 border-primary pb-2">Dashboard</a>
+                    <a href="#jobs" class="text-neutral-600 hover:text-primary transition-colors">Job Matches</a>
+                    <a href="#campaigns" class="text-neutral-600 hover:text-primary transition-colors">Campaigns</a>
+                    <a href="#tools" class="text-neutral-600 hover:text-primary transition-colors">Tools</a>
+                    <a href="#analytics" class="text-neutral-600 hover:text-primary transition-colors">Analytics</a>
+                </nav>
+
+                <div class="flex items-center space-x-4">
+                    <button class="text-neutral-600 hover:text-primary transition-colors">
+                        <i class="fas fa-bell text-lg"></i>
+                    </button>
+                    <div class="flex items-center space-x-2">
+                        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=32&h=32" alt="User avatar" class="w-8 h-8 rounded-full object-cover" data-mock="true">
+                        <span class="text-sm font-medium text-neutral-700" data-bind="user.name">John Smith</span>
+                        <i class="fas fa-chevron-down text-xs text-neutral-500"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    <!-- @END_COMPONENT: Header -->
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- @COMPONENT: DashboardStats [key metrics overview] -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+            <div class="bg-white rounded-lg shadow-sm border border-neutral-200 p-6">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <div class="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-paper-plane text-primary text-sm"></i>
+                        </div>
+                    </div>
+                    <div class="ml-4">
+                        <p class="text-sm font-medium text-neutral-600">Applications Sent</p>
+                        <p class="text-2xl font-bold text-neutral-900" data-bind="stats.sentCount">247</p>
+                    </div>
+                </div>
+                <div class="mt-4">
+                    <span class="text-xs text-accent">+12% this week</span>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-sm border border-neutral-200 p-6">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <div class="w-8 h-8 bg-green-100 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-eye text-accent text-sm"></i>
+                        </div>
+                    </div>
+                    <div class="ml-4">
+                        <p class="text-sm font-medium text-neutral-600">Email Open Rate</p>
+                        <p class="text-2xl font-bold text-neutral-900" data-bind="stats.openRate">68%</p>
+                    </div>
+                </div>
+                <div class="mt-4">
+                    <span class="text-xs text-accent">+5% this week</span>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-sm border border-neutral-200 p-6">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <div class="w-8 h-8 bg-purple-100 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-reply text-purple-600 text-sm"></i>
+                        </div>
+                    </div>
+                    <div class="ml-4">
+                        <p class="text-sm font-medium text-neutral-600">Reply Rate</p>
+                        <p class="text-2xl font-bold text-neutral-900" data-bind="stats.replyRate">23%</p>
+                    </div>
+                </div>
+                <div class="mt-4">
+                    <span class="text-xs text-accent">+8% this week</span>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-sm border border-neutral-200 p-6">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <div class="w-8 h-8 bg-orange-100 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-search text-orange-600 text-sm"></i>
+                        </div>
+                    </div>
+                    <div class="ml-4">
+                        <p class="text-sm font-medium text-neutral-600">Job Matches</p>
+                        <p class="text-2xl font-bold text-neutral-900" data-bind="stats.matchCount">1,342</p>
+                    </div>
+                </div>
+                <div class="mt-4">
+                    <span class="text-xs text-accent">+156 today</span>
+                </div>
+            </div>
+        </div>
+        <!-- @END_COMPONENT: DashboardStats -->
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Main Content Area -->
+            <div class="lg:col-span-2 space-y-8">
+                <!-- @COMPONENT: QuickActions [main workflow actions] -->
+                <div class="bg-white rounded-lg shadow-sm border border-neutral-200 p-6">
+                    <h2 class="text-lg font-semibold text-neutral-900 mb-6">Quick Actions</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <button class="flex items-center p-4 border-2 border-dashed border-neutral-300 rounded-lg hover:border-primary hover:bg-blue-50 transition-colors group" data-event="click:openCVUpload">
+                            <div class="flex-shrink-0">
+                                <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center group-hover:bg-primary group-hover:text-white transition-colors">
+                                    <i class="fas fa-file-upload text-primary group-hover:text-white"></i>
+                                </div>
+                            </div>
+                            <div class="ml-4 text-left">
+                                <p class="text-sm font-medium text-neutral-900">Upload CV</p>
+                                <p class="text-xs text-neutral-600">Upload and parse your resume</p>
+                            </div>
+                        </button>
+
+                        <button class="flex items-center p-4 border-2 border-dashed border-neutral-300 rounded-lg hover:border-primary hover:bg-blue-50 transition-colors group" data-event="click:openJobScraper">
+                            <div class="flex-shrink-0">
+                                <div class="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center group-hover:bg-accent group-hover:text-white transition-colors">
+                                    <i class="fas fa-globe text-accent group-hover:text-white"></i>
+                                </div>
+                            </div>
+                            <div class="ml-4 text-left">
+                                <p class="text-sm font-medium text-neutral-900">Add Job Source</p>
+                                <p class="text-xs text-neutral-600">Scrape jobs from career pages</p>
+                            </div>
+                        </button>
+
+                        <button class="flex items-center p-4 border-2 border-dashed border-neutral-300 rounded-lg hover:border-primary hover:bg-blue-50 transition-colors group" data-event="click:openCampaignBuilder">
+                            <div class="flex-shrink-0">
+                                <div class="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center group-hover:bg-purple-600 group-hover:text-white transition-colors">
+                                    <i class="fas fa-rocket text-purple-600 group-hover:text-white"></i>
+                                </div>
+                            </div>
+                            <div class="ml-4 text-left">
+                                <p class="text-sm font-medium text-neutral-900">Start Campaign</p>
+                                <p class="text-xs text-neutral-600">Begin automated applications</p>
+                            </div>
+                        </button>
+
+                        <button class="flex items-center p-4 border-2 border-dashed border-neutral-300 rounded-lg hover:border-primary hover:bg-blue-50 transition-colors group" data-event="click:openTools">
+                            <div class="flex-shrink-0">
+                                <div class="w-10 h-10 bg-orange-100 rounded-lg flex items-center justify-center group-hover:bg-orange-600 group-hover:text-white transition-colors">
+                                    <i class="fas fa-tools text-orange-600 group-hover:text-white"></i>
+                                </div>
+                            </div>
+                            <div class="ml-4 text-left">
+                                <p class="text-sm font-medium text-neutral-900">CV Tools</p>
+                                <p class="text-xs text-neutral-600">Fix and optimize your CV</p>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+                <!-- @END_COMPONENT: QuickActions -->
+
+                <!-- @COMPONENT: RecentMatches [latest job matches] -->
+                <div class="bg-white rounded-lg shadow-sm border border-neutral-200 p-6">
+                    <div class="flex items-center justify-between mb-6">
+                        <h2 class="text-lg font-semibold text-neutral-900">Recent Job Matches</h2>
+                        <button class="text-sm text-primary hover:underline" data-event="click:viewAllMatches">View All</button>
+                    </div>
+
+                    <!-- @MAP: recentMatches.map(match => ( -->
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between p-4 border border-neutral-200 rounded-lg hover:bg-neutral-50 transition-colors" data-mock="true">
+                            <div class="flex items-center space-x-4">
+                                <!-- Professional headshot of a business person in an office setting -->
+                                <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&auto=format&fit=crop&w=48&h=48" alt="Company logo" class="w-12 h-12 rounded-lg object-cover">
+                                <div>
+                                    <h3 class="font-medium text-neutral-900" data-bind="match.title">Senior Frontend Developer</h3>
+                                    <p class="text-sm text-neutral-600" data-bind="match.company">TechCorp Solutions</p>
+                                    <p class="text-xs text-neutral-500" data-bind="match.location">Berlin, Germany</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-4">
+                                <div class="text-right">
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800" data-bind="match.score">95% Match</span>
+                                    <p class="text-xs text-neutral-500 mt-1" data-bind="match.timeAgo">2 hours ago</p>
+                                </div>
+                                <button class="bg-primary text-white px-4 py-2 rounded-lg text-sm hover:bg-blue-700 transition-colors" data-event="click:applyToJob" data-implementation="Should generate personalized application">
+                                    Apply
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between p-4 border border-neutral-200 rounded-lg hover:bg-neutral-50 transition-colors" data-mock="true">
+                            <div class="flex items-center space-x-4">
+                                <!-- Modern office building with glass facade representing a tech company -->
+                                <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?ixlib=rb-4.0.3&auto=format&fit=crop&w=48&h=48" alt="Company logo" class="w-12 h-12 rounded-lg object-cover">
+                                <div>
+                                    <h3 class="font-medium text-neutral-900" data-bind="match.title">Full Stack Engineer</h3>
+                                    <p class="text-sm text-neutral-600" data-bind="match.company">InnovateLab</p>
+                                    <p class="text-xs text-neutral-500" data-bind="match.location">Amsterdam, Netherlands</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-4">
+                                <div class="text-right">
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800" data-bind="match.score">87% Match</span>
+                                    <p class="text-xs text-neutral-500 mt-1" data-bind="match.timeAgo">4 hours ago</p>
+                                </div>
+                                <button class="bg-primary text-white px-4 py-2 rounded-lg text-sm hover:bg-blue-700 transition-colors" data-event="click:applyToJob">
+                                    Apply
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between p-4 border border-neutral-200 rounded-lg hover:bg-neutral-50 transition-colors" data-mock="true">
+                            <div class="flex items-center space-x-4">
+                                <!-- Startup office environment with people collaborating -->
+                                <img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?ixlib=rb-4.0.3&auto=format&fit=crop&w=48&h=48" alt="Company logo" class="w-12 h-12 rounded-lg object-cover">
+                                <div>
+                                    <h3 class="font-medium text-neutral-900" data-bind="match.title">React Developer</h3>
+                                    <p class="text-sm text-neutral-600" data-bind="match.company">StartupHub</p>
+                                    <p class="text-xs text-neutral-500" data-bind="match.location">Paris, France</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-4">
+                                <div class="text-right">
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800" data-bind="match.score">82% Match</span>
+                                    <p class="text-xs text-neutral-500 mt-1" data-bind="match.timeAgo">6 hours ago</p>
+                                </div>
+                                <button class="bg-primary text-white px-4 py-2 rounded-lg text-sm hover:bg-blue-700 transition-colors" data-event="click:applyToJob">
+                                    Apply
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- @END_MAP )) -->
+                </div>
+                <!-- @END_COMPONENT: RecentMatches -->
+
+                <!-- @COMPONENT: ActiveCampaigns [ongoing application campaigns] -->
+                <div class="bg-white rounded-lg shadow-sm border border-neutral-200 p-6">
+                    <div class="flex items-center justify-between mb-6">
+                        <h2 class="text-lg font-semibold text-neutral-900">Active Campaigns</h2>
+                        <button class="bg-primary text-white px-4 py-2 rounded-lg text-sm hover:bg-blue-700 transition-colors" data-event="click:createCampaign">
+                            <i class="fas fa-plus mr-2"></i>New Campaign
+                        </button>
+                    </div>
+
+                    <!-- @MAP: activeCampaigns.map(campaign => ( -->
+                    <div class="space-y-4">
+                        <div class="border border-neutral-200 rounded-lg p-4" data-mock="true">
+                            <div class="flex items-center justify-between mb-3">
+                                <h3 class="font-medium text-neutral-900" data-bind="campaign.name">Frontend Developer Campaign</h3>
+                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800" data-bind="campaign.status">Running</span>
+                            </div>
+                            <div class="grid grid-cols-3 gap-4 text-sm">
+                                <div>
+                                    <p class="text-neutral-600">Jobs Targeted</p>
+                                    <p class="font-medium text-neutral-900" data-bind="campaign.jobsTargeted">45</p>
+                                </div>
+                                <div>
+                                    <p class="text-neutral-600">Applications Sent</p>
+                                    <p class="font-medium text-neutral-900" data-bind="campaign.sent">32</p>
+                                </div>
+                                <div>
+                                    <p class="text-neutral-600">Responses</p>
+                                    <p class="font-medium text-neutral-900" data-bind="campaign.responses">8</p>
+                                </div>
+                            </div>
+                            <div class="mt-4">
+                                <div class="w-full bg-neutral-200 rounded-full h-2">
+                                    <div class="bg-primary h-2 rounded-full" style="width: 71%" data-bind="campaign.progress"></div>
+                                </div>
+                                <p class="text-xs text-neutral-500 mt-1">71% complete</p>
+                            </div>
+                        </div>
+
+                        <div class="border border-neutral-200 rounded-lg p-4" data-mock="true">
+                            <div class="flex items-center justify-between mb-3">
+                                <h3 class="font-medium text-neutral-900" data-bind="campaign.name">Backend Developer Campaign</h3>
+                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800" data-bind="campaign.status">Scheduled</span>
+                            </div>
+                            <div class="grid grid-cols-3 gap-4 text-sm">
+                                <div>
+                                    <p class="text-neutral-600">Jobs Targeted</p>
+                                    <p class="font-medium text-neutral-900" data-bind="campaign.jobsTargeted">28</p>
+                                </div>
+                                <div>
+                                    <p class="text-neutral-600">Applications Sent</p>
+                                    <p class="font-medium text-neutral-900" data-bind="campaign.sent">0</p>
+                                </div>
+                                <div>
+                                    <p class="text-neutral-600">Start Date</p>
+                                    <p class="font-medium text-neutral-900" data-bind="campaign.startDate">Tomorrow 9:00 AM</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- @END_MAP )) -->
+                </div>
+                <!-- @END_COMPONENT: ActiveCampaigns -->
+            </div>
+
+            <!-- Sidebar -->
+            <div class="space-y-6">
+                <!-- @COMPONENT: ProfileWidget [user profile summary] -->
+                <div class="bg-white rounded-lg shadow-sm border border-neutral-200 p-6">
+                    <h3 class="text-lg font-semibold text-neutral-900 mb-4">Profile Overview</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-center space-x-3">
+                            <!-- Professional headshot of a confident software developer -->
+                            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=48&h=48" alt="Profile picture" class="w-12 h-12 rounded-full object-cover" data-mock="true">
+                            <div>
+                                <p class="font-medium text-neutral-900" data-bind="user.name">John Smith</p>
+                                <p class="text-sm text-neutral-600" data-bind="user.title">Frontend Developer</p>
+                            </div>
+                        </div>
+                        
+                        <div class="space-y-2">
+                            <div class="flex items-center justify-between text-sm">
+                                <span class="text-neutral-600">Profile Completeness</span>
+                                <span class="text-neutral-900 font-medium" data-bind="user.profileComplete">85%</span>
+                            </div>
+                            <div class="w-full bg-neutral-200 rounded-full h-2">
+                                <div class="bg-accent h-2 rounded-full" style="width: 85%" data-bind="user.profileProgressBar"></div>
+                            </div>
+                        </div>
+
+                        <div class="pt-4 space-y-2">
+                            <div class="flex items-center text-sm">
+                                <i class="fas fa-map-marker-alt text-neutral-500 w-4"></i>
+                                <span class="text-neutral-600 ml-2" data-bind="user.location">Berlin, Germany</span>
+                            </div>
+                            <div class="flex items-center text-sm">
+                                <i class="fas fa-language text-neutral-500 w-4"></i>
+                                <span class="text-neutral-600 ml-2" data-bind="user.languages">English, German, French</span>
+                            </div>
+                            <div class="flex items-center text-sm">
+                                <i class="fas fa-envelope text-neutral-500 w-4"></i>
+                                <span class="text-neutral-600 ml-2" data-bind="user.email">john.smith@email.com</span>
+                            </div>
+                        </div>
+
+                        <button class="w-full bg-neutral-100 text-neutral-700 px-4 py-2 rounded-lg text-sm hover:bg-neutral-200 transition-colors" data-event="click:editProfile">
+                            <i class="fas fa-edit mr-2"></i>Edit Profile
+                        </button>
+                    </div>
+                </div>
+                <!-- @END_COMPONENT: ProfileWidget -->
+
+                <!-- @COMPONENT: CVStatus [CV management] -->
+                <div class="bg-white rounded-lg shadow-sm border border-neutral-200 p-6">
+                    <h3 class="text-lg font-semibold text-neutral-900 mb-4">CV Status</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
+                                    <i class="fas fa-file-pdf text-primary"></i>
+                                </div>
+                                <div>
+                                    <p class="font-medium text-neutral-900" data-bind="cv.filename">CV_John_Smith_2024.pdf</p>
+                                    <p class="text-sm text-neutral-600" data-bind="cv.uploadDate">Uploaded 2 days ago</p>
+                                </div>
+                            </div>
+                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800" data-bind="cv.status">Parsed</span>
+                        </div>
+
+                        <div class="space-y-2">
+                            <div class="flex justify-between text-sm">
+                                <span class="text-neutral-600">CV Score</span>
+                                <span class="text-neutral-900 font-medium" data-bind="cv.score">92/100</span>
+                            </div>
+                            <div class="w-full bg-neutral-200 rounded-full h-2">
+                                <div class="bg-accent h-2 rounded-full" style="width: 92%" data-bind="cv.scoreBar"></div>
+                            </div>
+                            <p class="text-xs text-neutral-500">Excellent match potential</p>
+                        </div>
+
+                        <div class="space-y-2">
+                            <h4 class="text-sm font-medium text-neutral-900">Available Formats</h4>
+                            <div class="space-y-1">
+                                <!-- @MAP: cv.formats.map(format => ( -->
+                                <div class="flex items-center justify-between py-1" data-mock="true">
+                                    <span class="text-sm text-neutral-600" data-bind="format.country">🇩🇪 German Format</span>
+                                    <i class="fas fa-check text-accent text-sm"></i>
+                                </div>
+                                <div class="flex items-center justify-between py-1" data-mock="true">
+                                    <span class="text-sm text-neutral-600" data-bind="format.country">🇫🇷 French Format</span>
+                                    <i class="fas fa-check text-accent text-sm"></i>
+                                </div>
+                                <div class="flex items-center justify-between py-1" data-mock="true">
+                                    <span class="text-sm text-neutral-600" data-bind="format.country">🇳🇱 Dutch Format</span>
+                                    <i class="fas fa-clock text-orange-500 text-sm"></i>
+                                </div>
+                                <!-- @END_MAP )) -->
+                            </div>
+                        </div>
+
+                        <button class="w-full bg-primary text-white px-4 py-2 rounded-lg text-sm hover:bg-blue-700 transition-colors" data-event="click:manageCVs">
+                            <i class="fas fa-cog mr-2"></i>Manage CVs
+                        </button>
+                    </div>
+                </div>
+                <!-- @END_COMPONENT: CVStatus -->
+
+                <!-- @COMPONENT: RecentActivity [activity feed] -->
+                <div class="bg-white rounded-lg shadow-sm border border-neutral-200 p-6">
+                    <h3 class="text-lg font-semibold text-neutral-900 mb-4">Recent Activity</h3>
+                    <div class="space-y-4">
+                        <!-- @MAP: recentActivity.map(activity => ( -->
+                        <div class="flex items-start space-x-3" data-mock="true">
+                            <div class="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-paper-plane text-primary text-xs"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm text-neutral-900" data-bind="activity.description">Applied to Frontend Developer at TechCorp</p>
+                                <p class="text-xs text-neutral-500" data-bind="activity.time">2 hours ago</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-3" data-mock="true">
+                            <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-reply text-accent text-xs"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm text-neutral-900" data-bind="activity.description">Received response from InnovateLab</p>
+                                <p class="text-xs text-neutral-500" data-bind="activity.time">4 hours ago</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-3" data-mock="true">
+                            <div class="w-8 h-8 bg-purple-100 rounded-full flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-search text-purple-600 text-xs"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm text-neutral-900" data-bind="activity.description">Found 15 new job matches</p>
+                                <p class="text-xs text-neutral-500" data-bind="activity.time">6 hours ago</p>
+                            </div>
+                        </div>
+                        <!-- @END_MAP )) -->
+
+                        <button class="w-full text-primary text-sm hover:underline" data-event="click:viewAllActivity">
+                            View All Activity
+                        </button>
+                    </div>
+                </div>
+                <!-- @END_COMPONENT: RecentActivity -->
+            </div>
+        </div>
+    </div>
+
+    <!-- @COMPONENT: Modal [CV upload modal] -->
+    <!-- @STATE: isUploadModalOpen:boolean = false -->
+    <div id="uploadModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50" data-implementation="Toggle visibility based on isUploadModalOpen state">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-white rounded-lg max-w-md w-full p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-lg font-semibold text-neutral-900">Upload Your CV</h3>
+                    <button class="text-neutral-500 hover:text-neutral-700" data-event="click:closeUploadModal">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                
+                <div class="border-2 border-dashed border-neutral-300 rounded-lg p-6 text-center hover:border-primary transition-colors">
+                    <i class="fas fa-cloud-upload-alt text-4xl text-neutral-400 mb-4"></i>
+                    <p class="text-neutral-700 font-medium mb-2">Drop your CV here or click to browse</p>
+                    <p class="text-sm text-neutral-500">Supports PDF and DOCX files up to 10MB</p>
+                    <input type="file" accept=".pdf,.docx" class="hidden" data-implementation="Handle file upload and parsing">
+                </div>
+
+                <div class="mt-6 flex space-x-3">
+                    <button class="flex-1 bg-neutral-200 text-neutral-700 px-4 py-2 rounded-lg hover:bg-neutral-300 transition-colors" data-event="click:closeUploadModal">
+                        Cancel
+                    </button>
+                    <button class="flex-1 bg-primary text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors" data-event="click:uploadCV" data-implementation="Should upload and parse CV">
+                        Upload & Parse
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- @END_COMPONENT: Modal -->
+
+    <script>
+        // TODO: Implement business logic, API calls, and state management
+        (function() {
+            // Basic modal functionality for demonstration
+            const uploadButtons = document.querySelectorAll('[data-event*="openCVUpload"]');
+            const uploadModal = document.getElementById('uploadModal');
+            const closeButtons = document.querySelectorAll('[data-event*="closeUploadModal"]');
+
+            uploadButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    uploadModal.classList.remove('hidden');
+                });
+            });
+
+            closeButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    uploadModal.classList.add('hidden');
+                });
+            });
+
+            // Close modal on outside click
+            uploadModal.addEventListener('click', function(e) {
+                if (e.target === uploadModal) {
+                    uploadModal.classList.add('hidden');
+                }
+            });
+
+            // Simulated real-time updates
+            function updateStats() {
+                // TODO: Replace with WebSocket connection for real-time updates
+                const stats = {
+                    sentCount: Math.floor(Math.random() * 50) + 200,
+                    openRate: Math.floor(Math.random() * 20) + 60,
+                    replyRate: Math.floor(Math.random() * 15) + 15,
+                    matchCount: Math.floor(Math.random() * 100) + 1300
+                };
+                
+                // Update UI elements with new stats
+                console.log('Updated stats:', stats);
+            }
+
+            // Simulate periodic updates
+            setInterval(updateStats, 30000);
+        })();
+    </script>
+</body>
+</html>
