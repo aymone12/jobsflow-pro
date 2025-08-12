@@ -1,4 +1,6 @@
+import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
+import { useAuth } from "@/hooks/useAuth";
 import Header from "@/components/layout/Header";
 import DashboardStats from "@/components/dashboard/DashboardStats";
 import QuickActions from "@/components/dashboard/QuickActions";
@@ -8,24 +10,22 @@ import ProfileWidget from "@/components/dashboard/ProfileWidget";
 import CVStatus from "@/components/dashboard/CVStatus";
 import RecentActivity from "@/components/dashboard/RecentActivity";
 import CVUploadModal from "@/components/modals/CVUploadModal";
-import { useState } from "react";
+import type { JobMatch, Campaign, CV, Job } from "@shared/schema";
 
 export default function Dashboard() {
   const [isUploadModalOpen, setIsUploadModalOpen] = useState(false);
   
-  const { data: userData, isLoading } = useQuery({
-    queryKey: ["/api/auth/user"],
-  });
+  const { user, profile, stats, isLoading } = useAuth();
 
-  const { data: jobMatches } = useQuery({
+  const { data: jobMatches } = useQuery<(JobMatch & { job: Job | null })[]>({
     queryKey: ["/api/job-matches"],
   });
 
-  const { data: campaigns } = useQuery({
+  const { data: campaigns } = useQuery<Campaign[]>({
     queryKey: ["/api/campaigns"],
   });
 
-  const { data: cvs } = useQuery({
+  const { data: cvs } = useQuery<CV[]>({
     queryKey: ["/api/cvs"],
   });
 
@@ -50,10 +50,10 @@ export default function Dashboard() {
 
   return (
     <div className="min-h-screen bg-neutral-50">
-      <Header user={userData?.user} />
+      <Header user={user} />
       
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <DashboardStats stats={userData?.stats} />
+        <DashboardStats stats={stats} />
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           {/* Main Content Area */}
@@ -65,7 +65,7 @@ export default function Dashboard() {
 
           {/* Sidebar */}
           <div className="space-y-6">
-            <ProfileWidget user={userData?.user} profile={userData?.profile} />
+            <ProfileWidget user={user} profile={profile} />
             <CVStatus cvs={cvs} />
             <RecentActivity />
           </div>

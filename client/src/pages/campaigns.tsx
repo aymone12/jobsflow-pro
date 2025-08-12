@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { useAuth } from "@/hooks/useAuth";
+import type { Campaign, JobMatch, Job } from "@shared/schema";
 import Header from "@/components/layout/Header";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -27,15 +29,13 @@ export default function Campaigns() {
   const { toast } = useToast();
   const queryClient = useQueryClient();
 
-  const { data: userData } = useQuery({
-    queryKey: ["/api/auth/user"],
-  });
+  const { user } = useAuth();
 
-  const { data: campaigns, isLoading } = useQuery({
+  const { data: campaigns, isLoading } = useQuery<Campaign[]>({
     queryKey: ["/api/campaigns"],
   });
 
-  const { data: jobMatches } = useQuery({
+  const { data: jobMatches } = useQuery<(JobMatch & { job: Job | null })[]>({
     queryKey: ["/api/job-matches"],
   });
 
@@ -150,7 +150,7 @@ export default function Campaigns() {
 
   return (
     <div className="min-h-screen bg-neutral-50">
-      <Header user={userData?.user} />
+      <Header user={user} />
       
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="flex items-center justify-between mb-8">
@@ -239,7 +239,7 @@ export default function Campaigns() {
                 <div className="ml-4">
                   <p className="text-sm font-medium text-neutral-600">Active Campaigns</p>
                   <p className="text-2xl font-bold text-neutral-900">
-                    {campaigns?.filter((c: any) => c.status === 'running').length || 0}
+                    {campaigns?.filter((c) => c.status === 'running').length || 0}
                   </p>
                 </div>
               </div>
@@ -255,7 +255,7 @@ export default function Campaigns() {
                 <div className="ml-4">
                   <p className="text-sm font-medium text-neutral-600">Total Applications</p>
                   <p className="text-2xl font-bold text-neutral-900">
-                    {userData?.stats?.sentCount || 0}
+                    {user?.stats?.sentCount || 0}
                   </p>
                 </div>
               </div>
@@ -271,7 +271,7 @@ export default function Campaigns() {
                 <div className="ml-4">
                   <p className="text-sm font-medium text-neutral-600">Open Rate</p>
                   <p className="text-2xl font-bold text-neutral-900">
-                    {userData?.stats?.openRate || 0}%
+                    {user?.stats?.openRate || 0}%
                   </p>
                 </div>
               </div>
@@ -287,7 +287,7 @@ export default function Campaigns() {
                 <div className="ml-4">
                   <p className="text-sm font-medium text-neutral-600">Reply Rate</p>
                   <p className="text-2xl font-bold text-neutral-900">
-                    {userData?.stats?.replyRate || 0}%
+                    {user?.stats?.replyRate || 0}%
                   </p>
                 </div>
               </div>
@@ -297,7 +297,7 @@ export default function Campaigns() {
 
         {/* Campaigns List */}
         <div className="space-y-6">
-          {campaigns?.length === 0 ? (
+          {campaigns && campaigns.length === 0 ? (
             <Card>
               <CardContent className="p-8 text-center">
                 <div className="w-16 h-16 bg-blue-100 rounded-lg flex items-center justify-center mx-auto mb-4">
@@ -316,7 +316,7 @@ export default function Campaigns() {
               </CardContent>
             </Card>
           ) : (
-            campaigns?.map((campaign: any) => (
+            campaigns?.map((campaign) => (
               <Card key={campaign.id} className="hover:shadow-md transition-shadow">
                 <CardContent className="p-6">
                   <div className="flex items-start justify-between mb-4">

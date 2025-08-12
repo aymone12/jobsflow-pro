@@ -76,22 +76,22 @@ export default function ProfileWidget({ user, profile }: ProfileWidgetProps) {
         </div>
 
         <div className="pt-4 space-y-2">
-          {profile?.preferredCountries?.length > 0 && (
+          {profile?.preferredCountries && profile.preferredCountries.length > 0 && (
             <div className="flex items-center text-sm">
               <i className="fas fa-map-marker-alt text-neutral-500 w-4"></i>
               <span className="text-neutral-600 ml-2">
-                {profile.preferredCountries.slice(0, 2).join(', ')}
-                {profile.preferredCountries.length > 2 && ` +${profile.preferredCountries.length - 2} more`}
+                {profile?.preferredCountries?.slice(0, 2).join(', ')}
+                {(profile?.preferredCountries?.length || 0) > 2 && ` +${(profile?.preferredCountries?.length || 0) - 2} more`}
               </span>
             </div>
           )}
           
-          {profile?.preferredLanguages?.length > 0 && (
+          {profile?.preferredLanguages && profile.preferredLanguages.length > 0 && (
             <div className="flex items-center text-sm">
               <i className="fas fa-language text-neutral-500 w-4"></i>
               <span className="text-neutral-600 ml-2">
-                {profile.preferredLanguages.slice(0, 3).join(', ')}
-                {profile.preferredLanguages.length > 3 && ` +${profile.preferredLanguages.length - 3} more`}
+                {profile?.preferredLanguages?.slice(0, 3).join(', ')}
+                {(profile?.preferredLanguages?.length || 0) > 3 && ` +${(profile?.preferredLanguages?.length || 0) - 3} more`}
               </span>
             </div>
           )}

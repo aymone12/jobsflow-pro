@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { useQuery, useMutation } from "@tanstack/react-query";
+import { useAuth } from "@/hooks/useAuth";
+import type { CV } from "@shared/schema";
 import Header from "@/components/layout/Header";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -20,11 +22,9 @@ export default function Tools() {
   
   const { toast } = useToast();
 
-  const { data: userData } = useQuery({
-    queryKey: ["/api/auth/user"],
-  });
+  const { user } = useAuth();
 
-  const { data: cvs } = useQuery({
+  const { data: cvs } = useQuery<CV[]>({
     queryKey: ["/api/cvs"],
   });
 
@@ -158,7 +158,7 @@ export default function Tools() {
 
   return (
     <div className="min-h-screen bg-neutral-50">
-      <Header user={userData?.user} />
+      <Header user={user} />
       
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="mb-8">

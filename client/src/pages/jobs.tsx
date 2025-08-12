@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
+import { useAuth } from "@/hooks/useAuth";
+import type { JobMatch, Job } from "@shared/schema";
 import Header from "@/components/layout/Header";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -9,13 +11,11 @@ import { Badge } from "@/components/ui/badge";
 
 export default function Jobs() {
   const [searchTerm, setSearchTerm] = useState("");
-  const [locationFilter, setLocationFilter] = useState("");
+  const [locationFilter, setLocationFilter] = useState("all");
 
-  const { data: userData } = useQuery({
-    queryKey: ["/api/auth/user"],
-  });
+  const { user } = useAuth();
 
-  const { data: jobMatches, isLoading } = useQuery({
+  const { data: jobMatches, isLoading } = useQuery<(JobMatch & { job: Job | null })[]>({
     queryKey: ["/api/job-matches"],
   });
 
@@ -31,7 +31,7 @@ export default function Jobs() {
       job?.company?.toLowerCase().includes(searchTerm.toLowerCase()) ||
       job?.description?.toLowerCase().includes(searchTerm.toLowerCase());
     
-    const matchesLocation = !locationFilter || 
+    const matchesLocation = !locationFilter || locationFilter === "all" ||
       job?.location?.toLowerCase().includes(locationFilter.toLowerCase());
 
     return matchesSearch && matchesLocation;
@@ -71,7 +71,7 @@ export default function Jobs() {
 
   return (
     <div className="min-h-screen bg-neutral-50">
-      <Header user={userData?.user} />
+      <Header user={user} />
       
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="mb-8">
@@ -107,7 +107,7 @@ export default function Jobs() {
                     <SelectValue placeholder="All locations" />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="">All locations</SelectItem>
+                    <SelectItem value="all">All locations</SelectItem>
                     <SelectItem value="germany">Germany</SelectItem>
                     <SelectItem value="netherlands">Netherlands</SelectItem>
                     <SelectItem value="france">France</SelectItem>
@@ -121,7 +121,7 @@ export default function Jobs() {
                   variant="outline" 
                   onClick={() => {
                     setSearchTerm("");
-                    setLocationFilter("");
+                    setLocationFilter("all");
                   }}
                   className="w-full"
                 >

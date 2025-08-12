@@ -1,7 +1,8 @@
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useEffect } from "react";
+import { useAuth } from "@/hooks/useAuth";
 import Header from "@/components/layout/Header";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -27,9 +28,7 @@ export default function Profile() {
   const { toast } = useToast();
   const queryClient = useQueryClient();
 
-  const { data: userData, isLoading } = useQuery({
-    queryKey: ["/api/auth/user"],
-  });
+  const { user, profile, isLoading } = useAuth();
 
   const form = useForm<ProfileFormData>({
     resolver: zodResolver(profileFormSchema),
@@ -45,17 +44,17 @@ export default function Profile() {
 
   // Update form with existing profile data
   useEffect(() => {
-    if (userData?.profile) {
+    if (profile) {
       form.reset({
-        phone: userData.profile.phone || "",
-        preferredLanguages: userData.profile.preferredLanguages || [],
-        preferredCountries: userData.profile.preferredCountries || [],
-        preferredJobTitles: userData.profile.preferredJobTitles || [],
-        skills: userData.profile.skills || [],
-        timezone: userData.profile.timezone || "UTC",
+        phone: profile.phone || "",
+        preferredLanguages: profile.preferredLanguages || [],
+        preferredCountries: profile.preferredCountries || [],
+        preferredJobTitles: profile.preferredJobTitles || [],
+        skills: profile.skills || [],
+        timezone: profile.timezone || "UTC",
       });
     }
-  }, [userData?.profile, form]);
+  }, [profile, form]);
 
   const updateProfileMutation = useMutation({
     mutationFn: async (data: ProfileFormData) => {
@@ -98,7 +97,7 @@ export default function Profile() {
 
   return (
     <div className="min-h-screen bg-neutral-50">
-      <Header user={userData?.user} />
+      <Header user={user} />
       
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="mb-8">
@@ -125,7 +124,7 @@ export default function Profile() {
                         <FormItem>
                           <FormLabel>Phone Number</FormLabel>
                           <FormControl>
-                            <Input placeholder="+49 123 456 7890" {...field} />
+                            <Input placeholder="+49 123 456 7890" {...field} value={field.value || ""} />
                           </FormControl>
                           <FormMessage />
                         </FormItem>
@@ -138,7 +137,7 @@ export default function Profile() {
                       render={({ field }) => (
                         <FormItem>
                           <FormLabel>Timezone</FormLabel>
-                          <Select onValueChange={field.onChange} defaultValue={field.value}>
+                          <Select onValueChange={field.onChange} defaultValue={field.value || "UTC"}>
                             <FormControl>
                               <SelectTrigger>
                                 <SelectValue placeholder="Select timezone" />
@@ -277,41 +276,41 @@ export default function Profile() {
                 <div className="space-y-4">
                   <div className="flex items-center space-x-3">
                     <img 
-                      src={userData?.user?.profileImageUrl || "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=48&h=48"} 
+                      src={user?.profileImageUrl || "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=48&h=48"} 
                       alt="Profile" 
                       className="w-12 h-12 rounded-full object-cover" 
                     />
                     <div>
                       <p className="font-medium text-neutral-900">
-                        {userData?.user?.firstName} {userData?.user?.lastName}
+                        {user?.firstName} {user?.lastName}
                       </p>
-                      <p className="text-sm text-neutral-600">{userData?.user?.email}</p>
+                      <p className="text-sm text-neutral-600">{user?.email}</p>
                     </div>
                   </div>
                   
-                  {userData?.profile && (
+                  {profile && (
                     <>
-                      {userData.profile.phone && (
+                      {profile.phone && (
                         <div className="flex items-center text-sm">
                           <i className="fas fa-phone text-neutral-500 w-4"></i>
-                          <span className="text-neutral-600 ml-2">{userData.profile.phone}</span>
+                          <span className="text-neutral-600 ml-2">{profile.phone}</span>
                         </div>
                       )}
                       
-                      {userData.profile.preferredCountries?.length > 0 && (
+                      {profile.preferredCountries?.length > 0 && (
                         <div className="flex items-center text-sm">
                           <i className="fas fa-map-marker-alt text-neutral-500 w-4"></i>
                           <span className="text-neutral-600 ml-2">
-                            {userData.profile.preferredCountries.join(', ')}
+                            {profile.preferredCountries.join(', ')}
                           </span>
                         </div>
                       )}
                       
-                      {userData.profile.preferredLanguages?.length > 0 && (
+                      {profile.preferredLanguages?.length > 0 && (
                         <div className="flex items-center text-sm">
                           <i className="fas fa-language text-neutral-500 w-4"></i>
                           <span className="text-neutral-600 ml-2">
-                            {userData.profile.preferredLanguages.join(', ')}
+                            {profile.preferredLanguages.join(', ')}
                           </span>
                         </div>
                       )}
